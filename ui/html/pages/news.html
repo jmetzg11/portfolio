@@ -1,0 +1,39 @@
+{{define "title"}}News{{end}}
+
+{{define "head"}}
+<link rel="stylesheet" href="/static/css/news.css" />
+{{end}}
+
+{{define "main"}}
+<h1>News</h1>
+
+{{range .NewsCategories}}
+<section>
+    <h2>{{.Language}}</h2>
+    {{range .Feeds}}
+    <details class="feed" data-id="{{.ID}}">
+        <summary>{{.Name}}</summary>
+        <ul class="items">
+            <li class="status">Loading…</li>
+        </ul>
+    </details>
+    {{end}}
+</section>
+{{end}}
+
+<script src="/static/js/news.js" defer></script>
+{{end}}
+
+{{define "news_items"}}
+{{range .NewsItems}}
+<li>
+    <a href="{{.Link}}" target="_blank" rel="noopener noreferrer">{{.Title}}</a>
+    {{with .Date}}<time>{{.}}</time>{{end}}
+</li>
+{{else}}
+<li class="status">No posts.</li>
+{{end}}
+{{if .NewsNext}}
+<li class="more-row"><button class="more" type="button" data-cursor="{{.NewsNext}}">More</button></li>
+{{end}}
+{{end}}

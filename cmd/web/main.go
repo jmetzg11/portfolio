@@ -7,6 +7,7 @@ import (
 	"os"
 	"time"
 
+	"portfolio.jmetzg11/internal/news"
 	"portfolio.jmetzg11/internal/stocks"
 )
 
@@ -14,6 +15,7 @@ type application struct {
 	logger        *slog.Logger
 	templateCache map[string]*template.Template
 	stocks        *stocks.Client
+	newsClient    *news.Client
 }
 
 func main() {
@@ -35,6 +37,7 @@ func main() {
 		logger:        logger,
 		templateCache: templateCache,
 		stocks:        stocks.New(stocksURL),
+		newsClient:    news.NewClient(),
 	}
 
 	srv := &http.Server{

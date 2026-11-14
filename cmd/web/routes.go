@@ -13,6 +13,8 @@ func (app *application) routes() http.Handler {
 	mux.HandleFunc("GET /ping", ping)
 
 	mux.HandleFunc("GET /{$}", app.home)
+	mux.HandleFunc("GET /news", app.news)
+	mux.HandleFunc("GET /news/{id}", app.newsFeed)
 	mux.HandleFunc("GET /investing", app.investing)
 	mux.HandleFunc("GET /bjj", app.bjj)
 	mux.HandleFunc("GET /geography", app.geography)

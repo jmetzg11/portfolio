@@ -4,8 +4,10 @@ import (
 	"encoding/json"
 	"html/template"
 	"net/http"
+	"strconv"
 
 	"portfolio.jmetzg11/internal/content"
+	"portfolio.jmetzg11/internal/news"
 )
 
 func ping(w http.ResponseWriter, r *http.Request) {
@@ -19,6 +21,37 @@ func (app *application) home(w http.ResponseWriter, r *http.Request) {
 		GithubIcon: content.GithubIconPath,
 	}
 	app.render(w, r, http.StatusOK, "home.html", data)
+}
+
+func (app *application) news(w http.ResponseWriter, r *http.Request) {
+	data := templateData{
+		NewsCategories: news.Categories,
+	}
+	app.render(w, r, http.StatusOK, "news.html", data)
+}
+
+func (app *application) newsFeed(w http.ResponseWriter, r *http.Request) {
+	feed, ok := news.FeedByID(r.PathValue("id"))
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
+
+	items, err := app.newsClient.Items(feed)
+	if err != nil {
+		app.logger.Warn("news feed failed", "feed", feed.ID, "err", err)
+		http.Error(w, "couldn't load this feed", http.StatusBadGateway)
+		return
+	}
+
+	cursor, _ := strconv.Atoi(r.URL.Query().Get("cursor"))
+	page, next := news.Page(items, cursor, 3)
+
+	data := templateData{
+		NewsItems: page,
+		NewsNext:  next,
+	}
+	app.renderTemplate(w, r, http.StatusOK, "news.html", "news_items", data)
 }
 
 func (app *application) investing(w http.ResponseWriter, r *http.Request) {

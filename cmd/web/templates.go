@@ -6,28 +6,32 @@ import (
 	"path/filepath"
 
 	"portfolio.jmetzg11/internal/content"
+	"portfolio.jmetzg11/internal/news"
 	"portfolio.jmetzg11/internal/stocks"
 	"portfolio.jmetzg11/ui"
 )
 
 type templateData struct {
-	IsHome        bool
-	BackURL       string
-	BackLabel     string
-	Projects      []content.Project
-	GithubIcon    string
-	BJJTechniques []content.BJJTechnique
-	Certificates  []content.Certificate
-	Years         []content.YearOption
-	MapData       template.JS
-	Stocks        []stocks.DisplayStock
-	Crypto        []stocks.DisplayCoin
-	CDMXSections  []content.CDMXSection
-	CDMXToBook    []content.CDMXSection
-	CDMXDetail    content.CDMXDetail
-	CDMXPlace     content.CDMXPlace
-	CDMXText      content.CDMXStrings
-	Lang          string
+	IsHome         bool
+	BackURL        string
+	BackLabel      string
+	Projects       []content.Project
+	GithubIcon     string
+	BJJTechniques  []content.BJJTechnique
+	Certificates   []content.Certificate
+	Years          []content.YearOption
+	MapData        template.JS
+	Stocks         []stocks.DisplayStock
+	Crypto         []stocks.DisplayCoin
+	CDMXSections   []content.CDMXSection
+	CDMXToBook     []content.CDMXSection
+	CDMXDetail     content.CDMXDetail
+	CDMXPlace      content.CDMXPlace
+	CDMXText       content.CDMXStrings
+	Lang           string
+	NewsCategories []news.Category
+	NewsItems      []news.Item
+	NewsNext       int
 }
 
 func (d templateData) IsRU() bool {

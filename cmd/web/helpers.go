@@ -17,6 +17,12 @@ func (app *application) serverError(w http.ResponseWriter, r *http.Request, err 
 }
 
 func (app *application) render(w http.ResponseWriter, r *http.Request, status int, page string, data any) {
+	app.renderTemplate(w, r, status, page, "base", data)
+}
+
+// renderTemplate executes one named template from a page, so a handler can
+// return an HTML fragment without the base layout around it.
+func (app *application) renderTemplate(w http.ResponseWriter, r *http.Request, status int, page, name string, data any) {
 	ts, ok := app.templateCache[page]
 	if !ok {
 		err := fmt.Errorf("the template %s does not exists", page)
@@ -26,7 +32,7 @@ func (app *application) render(w http.ResponseWriter, r *http.Request, status in
 
 	buf := new(bytes.Buffer)
 
-	err := ts.ExecuteTemplate(buf, "base", data)
+	err := ts.ExecuteTemplate(buf, name, data)
 	if err != nil {
 		app.serverError(w, r, err)
 		return

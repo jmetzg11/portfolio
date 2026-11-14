@@ -12,6 +12,11 @@ type Project struct {
 
 var Projects = []Project{
 	{
+		Name:        "News",
+		URL:         "/news",
+		Description: "RSS feeds for news without the distractions",
+	},
+	{
 		Name:        "See My Family",
 		URL:         "https://seemyfamily.net",
 		Description: "A site for my family to track and visualize relations across the globe and time",

@@ -24,14 +24,22 @@ main {
 	font: inherit;
 	font-size: 0.8rem;
 	cursor: pointer;
+	opacity: 0.45;
 }
 
 #year-picker button[data-year='all'] {
 	background-color: #64748b;
 }
 
+#year-picker button:hover,
 #year-picker button.is-selected {
-	border-color: #0f172a;
+	opacity: 1;
+}
+
+#year-picker button.is-selected {
+	outline: 2px solid var(--color-text);
+	outline-offset: 1px;
+	font-weight: 600;
 }
 
 .map-tooltip {
